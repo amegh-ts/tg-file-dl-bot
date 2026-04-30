@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  downloader:
+    build: .
+    container_name: tg-downloader
+    restart: unless-stopped
+    volumes:
+      - ./downloads:/downloads
+      - ./session:/session
+    env_file:
+      - .env
+    environment:
+      - API_ID=${API_ID}
+      - API_HASH=${API_HASH}
+      - TARGET_CHAT_ID=${TARGET_CHAT_ID}
+      - DOWNLOAD_DIR=/downloads
+      - SESSION_PATH=/session/session
+      - MAX_CONCURRENT_DOWNLOADS=1
+      - AUTO_CLEAN_PARTIALS=false
+      - PROGRESS_UPDATE_INTERVAL=3
